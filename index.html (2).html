@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership Discovery Call · Coach Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4EFE4;
+  --paper-2:#EDE6D6;
+  --card:#FBF8F0;
+  --ink:#1E2B28;
+  --ink-soft:#46524d;
+  --ink-faint:#8a948e;
+  --line:#ddd3bf;
+  --line-soft:#e7ddca;
+  --gold:#B5853A;
+  --gold-deep:#946a26;
+  --pine:#21413A;
+  --green:#3F7E59;
+  --green-bg:#e3efe5;
+  --amber:#C08A2D;
+  --amber-bg:#f4e9cf;
+  --blue:#3C6E8F;
+  --blue-bg:#dde9ef;
+  --rose:#A65240;
+  --rose-bg:#f1ddd6;
+  --shadow:0 1px 2px rgba(30,43,40,.06),0 8px 24px rgba(30,43,40,.07);
+  --shadow-lg:0 24px 60px rgba(30,43,40,.16);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hanken Grotesk',sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(181,133,58,.06), transparent 40%),
+    radial-gradient(circle at 90% 100%, rgba(33,65,58,.06), transparent 45%),
+    var(--paper);
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.serif{font-family:'Fraunces',serif}
+
+/* ---------- Top bar ---------- */
+header.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(244,239,228,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:18px;
+  padding:14px 26px;
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.crest{
+  width:42px;height:42px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--pine),#0f2722);
+  display:grid;place-items:center;color:var(--gold);
+  font-family:'Fraunces',serif;font-weight:600;font-size:20px;
+  box-shadow:inset 0 0 0 1px rgba(181,133,58,.35), var(--shadow);
+}
+.brand h1{font-family:'Fraunces',serif;font-weight:600;font-size:18px;letter-spacing:.2px;line-height:1.1}
+.brand .sub{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px}
+.topbar-spacer{flex:1}
+.meta-mini{display:flex;gap:8px;align-items:center}
+.meta-mini input{
+  font-family:inherit;font-size:13px;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:9px;
+  padding:7px 11px;width:148px;
+}
+.meta-mini input:focus{outline:none;border-color:var(--gold)}
+.icon-btn{
+  font-family:inherit;font-size:13px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:8px 13px;border-radius:9px;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:7px;transition:.18s;
+}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold-deep)}
+.icon-btn.primary{background:var(--pine);color:#f3ecd9;border-color:var(--pine)}
+.icon-btn.primary:hover{background:#16332c;color:#fff}
+.icon-btn svg{width:15px;height:15px}
+
+/* ---------- Layout ---------- */
+.shell{display:grid;grid-template-columns:268px 1fr 360px;gap:0;max-width:1500px;margin:0 auto}
+.shell.no-visuals{grid-template-columns:268px 1fr}
+
+/* ---------- Sidebar nav ---------- */
+nav.steps{
+  border-right:1px solid var(--line);
+  padding:24px 16px 60px;
+  position:sticky;top:71px;align-self:start;
+  max-height:calc(100vh - 71px);overflow-y:auto;
+}
+.steps h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin:0 8px 14px;font-weight:700}
+.step{
+  display:flex;align-items:center;gap:11px;
+  padding:9px 10px;border-radius:10px;cursor:pointer;
+  color:var(--ink-soft);font-size:13.5px;font-weight:500;
+  transition:.15s;margin-bottom:2px;
+}
+.step:hover{background:var(--paper-2)}
+.step.active{background:var(--pine);color:#f3ecd9}
+.step.active .dot{border-color:var(--gold);background:var(--gold)}
+.dot{
+  width:21px;height:21px;border-radius:50%;flex:none;
+  border:1.5px solid var(--line);display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:var(--ink-faint);background:var(--card);
+  transition:.15s;
+}
+.step.active .dot{color:var(--pine)}
+.step.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.step.done.active .dot{background:var(--gold);border-color:var(--gold);color:var(--pine)}
+.step .num{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- Main panel ---------- */
+main{padding:30px 40px 100px;min-width:0}
+.progress-wrap{margin-bottom:26px}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.progress-top .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+.progress-top .pct{font-family:'Fraunces',serif;font-size:15px;font-weight:600;color:var(--gold-deep)}
+.bar{height:7px;border-radius:99px;background:var(--paper-2);overflow:hidden;border:1px solid var(--line-soft)}
+.bar > div{height:100%;background:linear-gradient(90deg,var(--gold),var(--pine));border-radius:99px;width:0;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+.section{display:none;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+.section.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.sec-head{margin-bottom:20px}
+.sec-kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:7px}
+.sec-head h2{font-family:'Fraunces',serif;font-size:30px;font-weight:600;line-height:1.08;letter-spacing:-.4px}
+.sec-head p{color:var(--ink-soft);font-size:14.5px;margin-top:8px;max-width:60ch}
+
+.script{
+  background:linear-gradient(180deg,#fdfbf4,var(--card));
+  border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:12px;margin-bottom:22px;overflow:hidden;
+}
+.script summary{
+  cursor:pointer;list-style:none;padding:12px 16px;font-weight:600;font-size:13px;
+  color:var(--gold-deep);display:flex;align-items:center;gap:9px;letter-spacing:.02em;
+}
+.script summary::-webkit-details-marker{display:none}
+.script summary .chev{transition:.2s;font-size:11px}
+.script[open] summary .chev{transform:rotate(90deg)}
+.script .body{padding:2px 18px 16px 18px;color:var(--ink-soft);font-size:13.5px}
+.script .body p{margin:7px 0;position:relative;padding-left:16px}
+.script .body p::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.script .body em{color:var(--ink);font-style:italic}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.field{margin-bottom:17px}
+.field:last-child{margin-bottom:0}
+label.fl{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+label.fl .req{color:var(--rose);margin-left:3px}
+.hint{font-size:12px;color:var(--ink-faint);margin-bottom:8px;font-weight:500}
+input[type=text],input[type=url],input[type=number],textarea,select{
+  width:100%;font-family:inherit;font-size:14px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:11px 13px;transition:.16s;resize:vertical;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(181,133,58,.13)}
+textarea{min-height:78px;line-height:1.55}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:540px){.two-col{grid-template-columns:1fr}}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-size:12.5px;font-weight:500;padding:7px 13px;border-radius:99px;cursor:pointer;
+  background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);
+  transition:.14s;user-select:none;
+}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--pine);border-color:var(--pine);color:#f3ecd9;font-weight:600}
+.chip.on.g{background:var(--green);border-color:var(--green)}
+.chip.on.a{background:var(--amber);border-color:var(--amber)}
+.chip.on.b{background:var(--blue);border-color:var(--blue)}
+
+/* slider */
+.slider-row{display:flex;align-items:center;gap:16px}
+.slider-row input[type=range]{flex:1;-webkit-appearance:none;height:6px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line-soft)}
+.slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--card);box-shadow:var(--shadow);cursor:pointer}
+.slider-row input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid var(--card);cursor:pointer}
+.slider-val{font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--pine);min-width:54px;text-align:center}
+.slider-val small{font-size:13px;color:var(--ink-faint)}
+
+.rate-grid{display:grid;gap:13px}
+.rate-row{display:grid;grid-template-columns:160px 1fr 38px;align-items:center;gap:12px}
+.rate-row label{font-size:13px;font-weight:600}
+@media(max-width:540px){.rate-row{grid-template-columns:1fr;gap:5px}.rate-row .slider-val{text-align:left;min-width:0}}
+
+/* nav buttons */
+.flow{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{font-family:inherit;font-size:14px;font-weight:600;padding:12px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:.16s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--gold)}
+.btn.next{background:var(--pine);color:#f3ecd9;border-color:var(--pine)}
+.btn.next:hover{background:#16332c}
+.btn.gold{background:var(--gold);color:var(--pine);border-color:var(--gold)}
+.btn.gold:hover{background:var(--gold-deep);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- Visual rail ---------- */
+aside.rail{
+  border-left:1px solid var(--line);padding:24px 22px 60px;
+  position:sticky;top:71px;align-self:start;max-height:calc(100vh - 71px);overflow-y:auto;
+  background:linear-gradient(180deg,rgba(251,248,240,.5),transparent);
+}
+.shell.no-visuals aside.rail{display:none}
+.rail h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.viz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.viz .vh{font-size:12.5px;font-weight:700;letter-spacing:.03em;margin-bottom:12px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.viz .vh .tag{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+
+/* swot */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.q{border-radius:10px;padding:10px;min-height:78px;border:1px solid transparent}
+.q .qt{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.q ul{list-style:none;font-size:11px;line-height:1.45;color:var(--ink-soft)}
+.q li{margin-bottom:3px;padding-left:9px;position:relative}
+.q li::before{content:"";position:absolute;left:0;top:6px;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
+.q.s{background:var(--green-bg);border-color:#c3ddc8}.q.s .qt{color:var(--green)}
+.q.w{background:var(--amber-bg);border-color:#e6d3a8}.q.w .qt{color:var(--amber)}
+.q.o{background:var(--blue-bg);border-color:#bcd2de}.q.o .qt{color:var(--blue)}
+.q.t{background:var(--rose-bg);border-color:#e2c4ba}.q.t .qt{color:var(--rose)}
+.q .empty{font-size:11px;color:var(--ink-faint);font-style:italic;opacity:.7}
+
+/* gauge */
+.gauge-wrap{display:flex;align-items:center;gap:14px}
+.gauge svg{display:block}
+.gauge-label{font-size:12px;color:var(--ink-soft);line-height:1.4}
+.gauge-label b{font-family:'Fraunces',serif;font-size:15px;color:var(--pine)}
+
+/* visibility meter */
+.vmeter{display:flex;gap:5px;margin-top:4px}
+.vseg{flex:1;height:9px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line-soft)}
+.vseg.on{background:var(--gold)}
+.vlabels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink-faint);margin-top:6px;letter-spacing:.02em}
+
+.pill-status{display:inline-block;font-size:12px;font-weight:700;padding:6px 13px;border-radius:99px;background:var(--paper-2);color:var(--ink-soft)}
+.pill-status.ready{background:var(--green-bg);color:var(--green)}
+.pill-status.partial{background:var(--amber-bg);color:var(--amber)}
+.pill-status.not{background:var(--rose-bg);color:var(--rose)}
+
+.ring-wrap{display:flex;align-items:center;gap:14px}
+.ring-txt{font-size:12px;color:var(--ink-soft)}
+.ring-txt b{font-family:'Fraunces',serif;font-size:18px;color:var(--pine);display:block}
+
+/* ---------- Summary ---------- */
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:760px){.summary-grid{grid-template-columns:1fr}}
+.sum-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.sum-card h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:10px}
+.sum-card .big{font-family:'Fraunces',serif;font-size:21px;font-weight:600;line-height:1.15;color:var(--ink)}
+.sum-card p{font-size:13.5px;color:var(--ink-soft);margin-top:6px}
+.sum-card ul{list-style:none;margin-top:4px}
+.sum-card li{font-size:13px;color:var(--ink-soft);padding:4px 0 4px 16px;position:relative;border-bottom:1px solid var(--line-soft)}
+.sum-card li:last-child{border-bottom:none}
+.sum-card li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+.roadmap{background:linear-gradient(135deg,var(--pine),#0f2722);color:#ece4d0;border-radius:var(--radius);padding:24px;margin-bottom:18px;box-shadow:var(--shadow-lg)}
+.roadmap h4{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.roadmap .step-line{display:flex;gap:13px;margin-bottom:13px}
+.roadmap .num2{width:26px;height:26px;border-radius:50%;flex:none;background:rgba(181,133,58,.22);border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:600;font-size:13px}
+.roadmap .step-line div b{font-size:14px;color:#fff;display:block;margin-bottom:1px}
+.roadmap .step-line div span{font-size:12.5px;color:#c9bfa6;line-height:1.45}
+
+/* ---------- Modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(20,28,26,.5);backdrop-filter:blur(3px);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:var(--card);border-radius:18px;max-width:540px;width:100%;padding:28px;box-shadow:var(--shadow-lg);border:1px solid var(--line);max-height:90vh;overflow-y:auto}
+.modal h3{font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:6px}
+.modal .lead{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px}
+.modal ol{margin:0 0 18px 18px;font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+.modal ol li{margin-bottom:7px}
+.modal code{background:var(--paper-2);padding:2px 6px;border-radius:5px;font-size:12px;color:var(--gold-deep);font-weight:600}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.status-line{font-size:12.5px;margin-top:10px;padding:9px 12px;border-radius:9px;display:none}
+.status-line.ok{display:block;background:var(--green-bg);color:var(--green)}
+.status-line.err{display:block;background:var(--rose-bg);color:var(--rose)}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--pine);color:#f3ecd9;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.3s;z-index:80;display:flex;align-items:center;gap:9px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg{width:17px;height:17px;color:var(--gold)}
+
+@media(max-width:1080px){
+  .shell,.shell.no-visuals{grid-template-columns:1fr}
+  nav.steps{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:14px}
+  .steps h2{display:none}
+  .step{flex:none;margin:0}
+  .step .num{display:none}
+  aside.rail{position:static;max-height:none;border-left:none;border-top:1px solid var(--line)}
+  main{padding:24px 20px 80px}
+  .meta-mini{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="crest serif">L</div>
+    <div>
+      <h1>Leadership Discovery Call</h1>
+      <div class="sub">Coach Console · Personal Branding</div>
+    </div>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div class="meta-mini">
+    <input id="callDate" type="text" placeholder="Date">
+  </div>
+  <button class="icon-btn" id="toggleViz" title="Toggle visuals">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+    Visuals
+  </button>
+  <button class="icon-btn primary" id="saveBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+    Save
+  </button>
+</header>
+
+<div class="shell" id="shell">
+  <nav class="steps" id="stepNav">
+    <h2>Discovery Flow</h2>
+  </nav>
+
+  <main id="main"></main>
+
+  <aside class="rail" id="rail">
+    <h3>Live Roadmap Snapshot</h3>
+
+    <div class="viz">
+      <div class="vh">Leadership SWOT <span class="tag" style="background:var(--paper-2);color:var(--ink-faint)" id="swotCount">0 inputs</span></div>
+      <div class="swot">
+        <div class="q s"><div class="qt">Strengths</div><ul id="qS"><li class="empty">—</li></ul></div>
+        <div class="q w"><div class="qt">Weaknesses</div><ul id="qW"><li class="empty">—</li></ul></div>
+        <div class="q o"><div class="qt">Opportunities</div><ul id="qO"><li class="empty">—</li></ul></div>
+        <div class="q t"><div class="qt">Barriers</div><ul id="qT"><li class="empty">—</li></ul></div>
+      </div>
+    </div>
+
+    <div class="viz">
+      <div class="vh">Confidence</div>
+      <div class="gauge-wrap">
+        <div class="gauge" id="gauge"></div>
+        <div class="gauge-label">Goal confidence<br><b id="gaugeVal">—</b> / 10<br><span id="mindTag" style="color:var(--ink-faint)"></span></div>
+      </div>
+    </div>
+
+    <div class="viz">
+      <div class="vh">Leadership Profile</div>
+      <div id="radar" style="display:grid;place-items:center"></div>
+    </div>
+
+    <div class="viz">
+      <div class="vh">Personal Brand Visibility</div>
+      <div class="vmeter" id="vmeter">
+        <div class="vseg"></div><div class="vseg"></div><div class="vseg"></div><div class="vseg"></div>
+      </div>
+      <div class="vlabels"><span>None</span><span>Weak</span><span>Moderate</span><span>Strong</span></div>
+    </div>
+
+    <div class="viz">
+      <div class="vh">Market Readiness</div>
+      <span class="pill-status" id="readyPill">Not assessed</span>
+    </div>
+
+    <div class="viz">
+      <div class="vh">Discovery Completeness</div>
+      <div class="ring-wrap">
+        <div id="ring"></div>
+        <div class="ring-txt"><b id="ringPct">0%</b>of essential fields captured</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg">Saved</span></div>
+
+<script>
+/* ============================================================
+   STATE
+============================================================ */
+/* Paste your deployed Apps Script Web App URL between the quotes below.
+   This makes saving work in any browser without a settings panel. */
+const DEPLOYED_ENDPOINT = '';
+
+const STORE_KEY = 'lddc_endpoint_v1';
+const DRAFT_KEY = 'lddc_draft_v1';
+let ENDPOINT = '';
+let VIZ_ON = true;
+
+const safeGet = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+const safeSet = (k,v) => { try { localStorage.setItem(k,v); } catch(e){} };
+
+const state = {
+  meta:{coachName:'',callDate:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})},
+  profile:{name:'',role:'',org:'',industry:'',experience:'',func:'',seniority:'',background:'',linkedin:'',linkedinNote:''},
+  bgNotes:'',
+  strengthsText:'', strengthCats:[], wins:'',
+  weaknessText:'', weaknessCats:[],
+  goalsRational:[], goalsEmotional:[], goalHorizon:'', hoursWeek:'', idealOpp:'', whyNow:'',
+  networkText:'', networkNames:'',
+  ratings:{Strategy:0,Execution:0,People:0,Crisis:0,Stakeholder:0,Domain:0}, leadershipText:'',
+  mentorPrev:'', mentorWho:[], mentorValue:[],
+  ecosystemText:'', ecosystemConn:'',
+  podcastDone:'', podcastOpen:'', podcastTopics:[], podcastContacts:'',
+  brandActive:'', brandContent:'', visibility:'', brandNotes:'',
+  readyOpenTo:[], readyLookingFor:'', readyStatus:'', readyChecklist:[],
+  confidence:0, fears:'', supportNeeded:'', comfortSpeaking:'',
+  missed:''
+};
+
+/* ============================================================
+   OPTION LISTS
+============================================================ */
+const STRENGTH_CATS=['Leadership','Strategy','Business growth','Operations','Finance / Risk / Governance','HR / People','Technology / Digital','Sales / BD','Crisis management','Stakeholder management','Domain expertise','Communication & influence'];
+const WEAKNESS_CATS=['Low visibility','Weak LinkedIn','Unclear positioning','No thought leadership','Limited senior network','Public-speaking hesitation','Boardroom communication','Low confidence','Limited outreach','No clear niche','No content strategy','Achievements not packaged'];
+const GOAL_RATIONAL=['Promotion','Better job','Higher salary','CXO positioning','Consulting','Advisory roles','Board opportunities','Speaking invitations','Industry recognition','Business growth','Career transition'];
+const GOAL_EMOTIONAL=['Purpose','Recognition','Confidence','Legacy','Escape stagnation','Feel valued','Contribute','Seen as expert','Build authority'];
+const MENTOR_WHO=['Manufacturing','Supply chain','Fintech / BFSI','HR / PeopleTech','EdTech / HealthTech','Consumer products','D2C brands','SaaS','Agri-business','Construction / Infra','Energy / Renewables','Professional services','Family businesses','Women-led businesses','Early-stage founders','Mid-career professionals'];
+const MENTOR_VALUE=['Strategy','Go-to-market','Business model','Pricing','Operations','Finance','MIS setup','Budgeting','Investor readiness','KPI tracking','Governance','Compliance basics','Internal controls','HR & leadership','Hiring systems','Culture building','Performance reviews','Scaling processes','Quality control','Industry connections','Distribution','Customer relationships'];
+const PODCAST_TOPICS=['Leadership lessons','Industry insights','Career growth','Business transformation','Startup scaling','Finance & risk','Operations excellence','People leadership','Women in leadership','Digital transformation','Governance & ethics','Personal stories'];
+const READY_OPENTO=['New roles','Consulting','Advisory','Speaking','Mentoring','Board opportunities'];
+const READY_CHECK=['CV updated','LinkedIn aligned to goal','Clear positioning statement','Proof of impact documented','Testimonials / recommendations','Portfolio of achievements'];
+const READY_STATUS=['Not ready','Somewhat ready','Ready but not visible','Visible but not positioned','Strongly ready'];
+const VISIBILITY=['Non-existent','Weak','Moderate','Strong'];
+const RADAR_DIMS=[['Strategy','Strategy'],['Execution','Execution'],['People','People'],['Crisis','Crisis'],['Stakeholder','Stakeholder'],['Domain','Domain']];
+
+/* ============================================================
+   SECTION DEFINITIONS  (render functions)
+============================================================ */
+const SECTIONS = [
+ {key:'profile', short:'Profile', kicker:'Section 01 · Core', title:'Corporate Leader Profile',
+  intro:'Capture the foundational identity. LinkedIn is mandatory — it drives the visibility analysis.',
+  script:['<em>"Hi, I\u2019m [your name]. Thank you for taking the time."</em>','This is a Discovery Call — to understand your background, leadership journey, achievements and what you want to build next.','There are no right or wrong answers. The more clearly I understand your story, the stronger the roadmap we build.','Based on today, our coaches generate a <em>personalised leadership positioning roadmap</em> — customised to your strengths, gaps and goals.'],
+  render:s=>`
+   <div class="card">
+     <div class="two-col">
+       ${input('profile.name','Full name',true)}
+       ${input('profile.role','Current role / designation')}
+     </div>
+     <div class="two-col">
+       ${input('profile.org','Current organisation')}
+       ${input('profile.industry','Industry')}
+     </div>
+     <div class="two-col">
+       ${input('profile.experience','Total years of experience')}
+       ${input('profile.func','Functional area')}
+     </div>
+     ${input('profile.seniority','Seniority level (e.g. VP, CXO, Director)')}
+   </div>
+   <div class="card">
+     ${field('LinkedIn profile URL','Mandatory — used to analyse visibility, positioning & discoverability to recruiters, founders, CXOs, board members & investors.',`<input type="url" data-k="profile.linkedin" placeholder="https://linkedin.com/in/..." value="${esc(s.profile.linkedin)}">`,true)}
+     ${field('If no active LinkedIn','Note their openness to building presence during the journey.',`<input type="text" data-k="profile.linkedinNote" placeholder="e.g. No account \u2014 open to creating one" value="${esc(s.profile.linkedinNote)}">`)}
+   </div>
+   <div class="card">
+     ${textarea('profile.background','Brief background summary','Leadership scope · business impact · team size · geographies · transformation projects.')}
+   </div>`},
+
+ {key:'background', short:'Background', kicker:'Section 02 · Discovery', title:'Background & Career Story',
+  intro:'Map the journey, milestones and scope of impact.',
+  script:['What does your current role involve, and what are your key responsibilities?','Which industries, functions or markets have you worked across?','What are the major milestones that define your journey?','What types of teams, projects or business challenges have you handled?'],
+  render:s=>`<div class="card">${textarea('bgNotes','Career narrative & milestones','Capture: leadership scope, business/revenue/cost impact, team size, geographies, transformation projects, stakeholder management, crisis handling, strategic decisions, functional expertise.')}</div>`},
+
+ {key:'strengths', short:'Strengths', kicker:'Section 03 · SWOT', title:'Strengths Discovery',
+  intro:'What is this leader genuinely known for? Tag categories — they flow straight into the SWOT board.',
+  script:['What are your top 3\u20135 professional strengths?','What are you known for in your organisation or industry?','What kind of problems do people come to you for?','Any major accomplishments, recognitions, promotions or business wins?'],
+  render:s=>`
+   <div class="card">
+     ${field('Strength categories','Tap all that apply.',chips('strengthCats',STRENGTH_CATS,'g'))}
+   </div>
+   <div class="card">
+     ${textarea('strengthsText','Top strengths in their own words','Top 3\u20135 strengths · what they\u2019re known for · the problems people bring to them.')}
+     ${textarea('wins','Accomplishments, awards, promotions, business wins')}
+   </div>`},
+
+ {key:'weaknesses', short:'Gaps', kicker:'Section 04 · SWOT', title:'Weaknesses & Gaps',
+  intro:'Ask at least three. Be candid — gaps define what the roadmap must fix.',
+  script:['What are your biggest professional gaps right now?','What opportunities are you not getting despite your experience?','How strong is your personal brand today? Do you post / engage on LinkedIn?','What tends to hold you back from bigger career leaps?'],
+  render:s=>`
+   <div class="card">
+     ${field('Gap areas','Tap all that apply.',chips('weaknessCats',WEAKNESS_CATS,'a'))}
+   </div>
+   <div class="card">
+     ${textarea('weaknessText','Gaps & blockers in detail','Visibility · positioning clarity · network depth · outreach habit · how well achievements are packaged.')}
+   </div>`},
+
+ {key:'goals', short:'Goals', kicker:'Section 05 · Motivation', title:'Motivation & Goals',
+  intro:'Capture both rational and emotional drivers — both belong in the roadmap.',
+  script:['Why work on your leadership positioning now?','What should your professional life look like 2\u20133 years from now?','Are you looking for promotion, CXO roles, consulting, advisory, board, speaking or media visibility?','How much time per week can you realistically dedicate?'],
+  render:s=>`
+   <div class="card">
+     ${field('Rational goals',null,chips('goalsRational',GOAL_RATIONAL,'b'))}
+   </div>
+   <div class="card">
+     ${field('Emotional goals',null,chips('goalsEmotional',GOAL_EMOTIONAL,''))}
+   </div>
+   <div class="card">
+     <div class="two-col">
+       ${input('goalHorizon','2\u20133 year vision (short)')}
+       ${input('hoursWeek','Hours/week they can commit')}
+     </div>
+     ${textarea('idealOpp','Ideal professional opportunity','What would the perfect role / opportunity look like?')}
+     ${textarea('whyNow','Why now? (the trigger)')}
+   </div>`},
+
+ {key:'network', short:'Network', kicker:'Section 06 · Opportunity', title:'Network & Opportunity Discovery',
+  intro:'Critical section. Opportunities most often come from existing warm networks — write down every name.',
+  script:['Do you know founders, promoters, CXOs, investors, recruiters or business owners personally?','Do former colleagues now hold senior roles?','Relationships with HR leaders, search firms, consultants, CAs, CS, lawyers, bankers, investors?','Companies in your network where your expertise could be valuable?','Are you part of industry associations, alumni networks, chambers or leadership forums?'],
+  render:s=>`
+   <div class="card">
+     ${textarea('networkText','Network map & warm relationships','Founders, CXOs, investors, recruiters, search firms, professional advisors, associations & forums.')}
+   </div>
+   <div class="card">
+     ${textarea('networkNames','Specific names, companies & institutions','Write these down verbatim \u2014 they dramatically sharpen the roadmap.')}
+   </div>`},
+
+ {key:'value', short:'Leadership', kicker:'Section 07 · Evidence', title:'Leadership Value',
+  intro:'Rate observed leadership evidence 0\u20135 — this builds the leadership profile radar.',
+  script:['What business problems can you solve best?','What decisions have you made under pressure?','Have you led transformation, turnaround, expansion, restructuring, cost-saving, digital, people or governance projects?','What makes your leadership style different?'],
+  render:s=>`
+   <div class="card">
+     <div class="hint" style="margin-bottom:14px">Coach rating (0 = no evidence, 5 = strong, repeated evidence)</div>
+     <div class="rate-grid">${RADAR_DIMS.map(d=>rateRow(d[0],d[1])).join('')}</div>
+   </div>
+   <div class="card">
+     ${textarea('leadershipText','Leadership evidence & signature style','Judgement under uncertainty · stakeholder navigation · ethical conviction · crisis handling · change management.')}
+   </div>`},
+
+ {key:'mentoring', short:'Mentoring', kicker:'Section 08 · Value', title:'Startup / SME Mentoring',
+  intro:'Mentoring potential is a strong credibility builder.',
+  script:['Have you mentored startups, SMEs, founders or professionals before?','What types of businesses or professionals could benefit from your experience?','What specific expertise can you offer founders and teams?'],
+  render:s=>`
+   <div class="card">
+     ${textarea('mentorPrev','Previous mentoring','Names · stage · industry · problems solved · outcomes · duration.')}
+   </div>
+   <div class="card">
+     ${field('Who they can mentor',null,chips('mentorWho',MENTOR_WHO,'b'))}
+   </div>
+   <div class="card">
+     ${field('Value they can add',null,chips('mentorValue',MENTOR_VALUE,'g'))}
+   </div>`},
+
+ {key:'ecosystem', short:'Ecosystem', kicker:'Section 09 · 10 · Reach', title:'Ecosystem & Thought Leadership',
+  intro:'Connections, market depth, and podcast / speaking strategy for inbound credibility.',
+  script:['Can you connect to investors, founders, bankers, recruiters, customers, vendors, media or PR?','Which markets do you understand deeply (GCC, SEA, Africa, Tier 2/3 India, Europe, US)?','Connected to universities, incubators, accelerators (T-Hub, 91Springboard, Nasscom 10k, IIM/IIT cells)?','Have you been on a podcast \u2014 or would you start / host one?'],
+  render:s=>`
+   <div class="card">
+     ${textarea('ecosystemText','Ecosystem connections & market depth','Investors, founders, bankers, recruiters, customers, suppliers, govt, media/PR · markets understood deeply.')}
+     ${textarea('ecosystemConn','Universities / incubators / accelerators / communities')}
+   </div>
+   <div class="card">
+     <div class="two-col">
+       ${input('podcastDone','Been on a podcast before?')}
+       ${input('podcastOpen','Open to starting / hosting one?')}
+     </div>
+     ${field('Topics they could speak / host on',null,chips('podcastTopics',PODCAST_TOPICS,'b'))}
+     ${textarea('podcastContacts','Founder / CXO / peer contacts they could interview now')}
+   </div>`},
+
+ {key:'brand', short:'Brand', kicker:'Section 12 · Visibility', title:'Personal Brand & Visibility',
+  intro:'Assess current discoverability. Sets the visibility meter.',
+  script:['How active are you on LinkedIn? Do you post regularly, and what kind of content?','If I Google your name, what comes up?','Published articles, media features, interviews, podcasts, talks?','Guest lectures, webinars, workshops, panels or corporate training?'],
+  render:s=>`
+   <div class="card">
+     <div class="two-col">
+       ${input('brandActive','LinkedIn activity level')}
+       ${input('brandContent','Content they currently share')}
+     </div>
+     ${field('Overall visibility assessment','How discoverable are they today?',chips('visibility',VISIBILITY,'', true))}
+   </div>
+   <div class="card">
+     ${textarea('brandNotes','Visibility audit notes','Headline · About · Featured · content activity · social proof · recommendations · search discoverability · external visibility.')}
+   </div>`},
+
+ {key:'readiness', short:'Readiness', kicker:'Section 13 · Market', title:'Career & Market Readiness',
+  intro:'Where do they stand for the opportunities they want?',
+  script:['Open to new roles, consulting, advisory, speaking, mentoring or board opportunities?','Is your CV updated and your LinkedIn aligned to your next goal?','Do you have a positioning statement, proof of impact, testimonials, a portfolio?'],
+  render:s=>`
+   <div class="card">
+     ${field('Currently open to',null,chips('readyOpenTo',READY_OPENTO,'b'))}
+     ${input('readyLookingFor','Roles / opportunities actively sought')}
+   </div>
+   <div class="card">
+     ${field('Readiness checklist','What is already in place?',chips('readyChecklist',READY_CHECK,'g'))}
+   </div>
+   <div class="card">
+     ${field('Overall readiness status',null,chips('readyStatus',READY_STATUS,'',true))}
+   </div>`},
+
+ {key:'confidence', short:'Mindset', kicker:'Section 14 · Mindset', title:'Confidence & Mindset',
+  intro:'The emotional read. Sets the confidence gauge.',
+  script:['On a scale of 1\u201310, how confident are you about achieving your next leadership goal?','What fears or doubts do you carry about this journey?','What support do you feel you need most?','Are you comfortable speaking about your achievements?'],
+  render:s=>`
+   <div class="card">
+     ${field('Confidence in reaching next goal','Drag to set 1\u201310.',`
+       <div class="slider-row">
+         <input type="range" min="0" max="10" step="1" data-k="confidence" value="${s.confidence}">
+         <div class="slider-val" id="confVal">${s.confidence||'\u2013'}<small>/10</small></div>
+       </div>`)}
+   </div>
+   <div class="card">
+     ${textarea('fears','Fears & doubts')}
+     ${textarea('supportNeeded','Support they need most')}
+     ${input('comfortSpeaking','Comfortable speaking about achievements?')}
+   </div>`},
+
+ {key:'summary', short:'Close', kicker:'Section 15 · 16 · Close', title:'Summary & Roadmap Preview',
+  intro:'Mirror their story back, confirm next steps, then save.',
+  script:['Summarise: top strengths · main barriers · career goals · leadership value · network opportunities · brand gaps · visibility · motivation.','<em>"I\u2019ll now generate your personalised Leadership SWOT + positioning roadmap based on everything we discussed."</em>','Final question: <em>"Is there anything important I may have missed that should be in your plan?"</em>'],
+  render:s=>summaryHTML(s)}
+];
+
+/* ============================================================
+   FIELD BUILDERS
+============================================================ */
+function esc(v){return (v==null?'':String(v)).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function get(path){return path.split('.').reduce((o,k)=>o&&o[k],state)}
+function setP(path,val){const ks=path.split('.');let o=state;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val}
+
+function field(label,hint,inner,req){
+  return `<div class="field"><label class="fl">${label}${req?'<span class="req">*</span>':''}</label>${hint?`<div class="hint">${hint}</div>`:''}${inner}</div>`;
+}
+function input(path,label,req){
+  return field(label,null,`<input type="text" data-k="${path}" value="${esc(get(path))}">`,req);
+}
+function textarea(path,label,hint){
+  return field(label,hint,`<textarea data-k="${path}">${esc(get(path))}</textarea>`);
+}
+function chips(key,opts,cls,single){
+  const cur=get(key);
+  return `<div class="chips" data-chip="${key}" data-single="${single?1:0}">`+opts.map(o=>{
+    const on = single ? cur===o : Array.isArray(cur)&&cur.includes(o);
+    return `<span class="chip ${on?'on '+(cls||''):''}" data-val="${esc(o)}">${o}</span>`;
+  }).join('')+`</div>`;
+}
+function rateRow(key,label){
+  const v=state.ratings[key];
+  return `<div class="rate-row"><label>${label}</label>
+    <div class="slider-row" style="flex:1"><input type="range" min="0" max="5" step="1" data-rate="${key}" value="${v}"></div>
+    <div class="slider-val" style="font-size:18px" data-ratev="${key}">${v}</div></div>`;
+}
+
+/* ============================================================
+   RENDER NAV + SECTIONS
+============================================================ */
+let activeIdx=0;
+const navEl=document.getElementById('stepNav');
+const mainEl=document.getElementById('main');
+
+function buildNav(){
+  navEl.querySelectorAll('.step').forEach(e=>e.remove());
+  SECTIONS.forEach((sec,i)=>{
+    const d=document.createElement('div');
+    d.className='step'+(i===activeIdx?' active':'')+(isDone(sec)?' done':'');
+    d.innerHTML=`<span class="dot">${isDone(sec)?'\u2713':i+1}</span><span class="num">${sec.short}</span>`;
+    d.onclick=()=>goTo(i);
+    navEl.appendChild(d);
+  });
+}
+function buildSections(){
+  mainEl.innerHTML='';
+  const prog=document.createElement('div');
+  prog.className='progress-wrap';
+  prog.innerHTML=`<div class="progress-top"><span class="label">Discovery Progress</span><span class="pct" id="progPct">0%</span></div><div class="bar"><div id="progBar"></div></div>`;
+  mainEl.appendChild(prog);
+
+  SECTIONS.forEach((sec,i)=>{
+    const sc=document.createElement('section');
+    sc.className='section'+(i===activeIdx?' active':'');
+    sc.dataset.idx=i;
+    sc.innerHTML=`
+      <div class="sec-head"><div class="sec-kicker">${sec.kicker}</div><h2 class="serif">${sec.title}</h2><p>${sec.intro}</p></div>
+      ${sec.render(state)}
+      <div class="flow">
+        <button class="btn" data-nav="back" ${i===0?'disabled':''}>\u2190 Back</button>
+        ${i<SECTIONS.length-1
+          ? `<button class="btn next" data-nav="next">Continue \u2192</button>`
+          : `<button class="btn gold" data-nav="save">Save to Google Sheet \u2192</button>`}
+      </div>`;
+    mainEl.appendChild(sc);
+  });
+  bindInputs();
+  updateProgress();
+  if(SECTIONS[activeIdx].key==='summary') refreshSummary();
+}
+
+function isDone(sec){
+  if(sec.key==='profile') return state.profile.name && state.profile.linkedin;
+  if(sec.key==='strengths') return state.strengthCats.length||state.strengthsText;
+  if(sec.key==='weaknesses') return state.weaknessCats.length||state.weaknessText;
+  if(sec.key==='goals') return state.goalsRational.length||state.goalsEmotional.length;
+  if(sec.key==='value') return Object.values(state.ratings).some(v=>v>0);
+  if(sec.key==='confidence') return state.confidence>0;
+  if(sec.key==='brand') return !!state.visibility;
+  if(sec.key==='readiness') return !!state.readyStatus;
+  if(sec.key==='network') return !!state.networkText||!!state.networkNames;
+  if(sec.key==='summary') return false;
+  const r=sec.render(state);
+  return false;
+}
+
+function goTo(i){
+  activeIdx=Math.max(0,Math.min(SECTIONS.length-1,i));
+  mainEl.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',+s.dataset.idx===activeIdx));
+  buildNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(SECTIONS[activeIdx].key==='summary') refreshSummary();
+}
+
+/* ============================================================
+   INPUT BINDING
+============================================================ */
+function bindInputs(){
+  mainEl.querySelectorAll('[data-k]').forEach(el=>{
+    el.addEventListener('input',()=>{
+      const k=el.dataset.k;
+      setP(k, el.value);
+      if(k==='confidence'){const cv=document.getElementById('confVal'); if(cv) cv.innerHTML=(el.value>0?el.value:'\u2013')+'<small>/10</small>';}
+      onChange();
+    });
+  });
+  mainEl.querySelectorAll('[data-rate]').forEach(el=>{
+    el.addEventListener('input',()=>{
+      const k=el.dataset.rate;state.ratings[k]=+el.value;
+      const lbl=mainEl.querySelector(`[data-ratev="${k}"]`); if(lbl)lbl.textContent=el.value;
+      onChange();
+    });
+  });
+  mainEl.querySelectorAll('[data-chip]').forEach(box=>{
+    const key=box.dataset.chip, single=box.dataset.single==='1';
+    box.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click',()=>{
+        const val=chip.dataset.val;
+        if(single){
+          setP(key, get(key)===val?'':val);
+        }else{
+          const arr=get(key);const idx=arr.indexOf(val);
+          if(idx>=0)arr.splice(idx,1);else arr.push(val);
+        }
+        buildSections(); // re-render so chip on/off state shows
+        onChange();      // refresh visuals, progress, nav, draft
+      });
+    });
+  });
+  mainEl.querySelectorAll('[data-nav]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const a=b.dataset.nav;
+      if(a==='back')goTo(activeIdx-1);
+      else if(a==='next')goTo(activeIdx+1);
+      else if(a==='save')saveToSheet();
+    });
+  });
+}
+
+function onChange(){updateProgress();updateViz();saveDraft();buildNav();}
+
+/* ============================================================
+   PROGRESS + VISUALS
+============================================================ */
+const ESSENTIAL=[
+ ()=>state.profile.name, ()=>state.profile.role, ()=>state.profile.industry,
+ ()=>state.profile.experience, ()=>state.profile.linkedin, ()=>state.profile.background,
+ ()=>state.bgNotes, ()=>state.strengthCats.length, ()=>state.weaknessCats.length,
+ ()=>state.goalsRational.length, ()=>state.networkText, ()=>Object.values(state.ratings).some(v=>v>0),
+ ()=>state.mentorWho.length, ()=>state.visibility, ()=>state.readyStatus, ()=>state.confidence>0
+];
+function completeness(){
+  const done=ESSENTIAL.filter(f=>f()).length;
+  return Math.round(done/ESSENTIAL.length*100);
+}
+function updateProgress(){
+  const pct=completeness();
+  const bar=document.getElementById('progBar'),pp=document.getElementById('progPct');
+  if(bar)bar.style.width=pct+'%';
+  if(pp)pp.textContent=pct+'%';
+}
+
+function updateViz(){
+  // SWOT
+  const S=[...state.strengthCats]; if(state.wins)S.push('Recognised wins');
+  const W=[...state.weaknessCats];
+  const O=[]; 
+  state.goalsRational.slice(0,3).forEach(g=>O.push(g));
+  if(state.networkNames)O.push('Warm network leads');
+  if(state.mentorWho.length)O.push('Mentoring positioning');
+  if(state.podcastOpen && /y/i.test(state.podcastOpen))O.push('Podcast / speaking');
+  const T=[];
+  if(state.visibility==='Non-existent'||state.visibility==='Weak')T.push('Low visibility');
+  if(state.confidence&&state.confidence<5)T.push('Confidence');
+  state.weaknessCats.filter(w=>/network|outreach|niche|positioning/i.test(w)).forEach(w=>T.push(w));
+  fillQ('qS',S);fillQ('qW',W);fillQ('qO',O);fillQ('qT',T);
+  const cnt=S.length+W.length+O.length+T.length;
+  document.getElementById('swotCount').textContent=cnt+' input'+(cnt===1?'':'s');
+
+  // gauge
+  drawGauge(state.confidence);
+  document.getElementById('gaugeVal').textContent=state.confidence||'\u2013';
+  const mt=document.getElementById('mindTag');
+  mt.textContent = state.confidence>=7?'Proactive mindset':state.confidence>=4?'Needs nurturing':state.confidence>0?'Needs strong support':'';
+
+  // radar
+  drawRadar();
+
+  // visibility meter
+  const vi=VISIBILITY.indexOf(state.visibility);
+  document.querySelectorAll('#vmeter .vseg').forEach((seg,i)=>seg.classList.toggle('on',vi>=0&&i<=vi));
+
+  // readiness pill
+  const rp=document.getElementById('readyPill');
+  rp.textContent=state.readyStatus||'Not assessed';
+  rp.className='pill-status '+(/(strongly|visible but)/i.test(state.readyStatus)?'ready':/(somewhat|ready but)/i.test(state.readyStatus)?'partial':state.readyStatus?'not':'');
+
+  // ring
+  drawRing(completeness());
+  document.getElementById('ringPct').textContent=completeness()+'%';
+}
+function fillQ(id,arr){
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML = arr.length? arr.slice(0,5).map(x=>`<li>${x}</li>`).join('') : '<li class="empty">\u2014</li>';
+}
+
+function drawGauge(v){
+  const el=document.getElementById('gauge');if(!el)return;
+  const r=38,cx=46,cy=46,frac=Math.max(0,Math.min(1,v/10));
+  const start=Math.PI*0.75, end=Math.PI*2.25, ang=start+(end-start)*frac;
+  const arc=(a0,a1)=>{const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);const large=(a1-a0)>Math.PI?1:0;return `M${x0} ${y0} A${r} ${r} 0 ${large} 1 ${x1} ${y1}`;};
+  const col=v>=7?'#3F7E59':v>=4?'#C08A2D':'#A65240';
+  el.innerHTML=`<svg width="92" height="78" viewBox="0 0 92 84">
+    <path d="${arc(start,end)}" fill="none" stroke="#EDE6D6" stroke-width="9" stroke-linecap="round"/>
+    ${v>0?`<path d="${arc(start,ang)}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round"/>`:''}
+    <text x="46" y="50" text-anchor="middle" font-family="Fraunces" font-size="22" font-weight="600" fill="${v>0?col:'#8a948e'}">${v||'\u2013'}</text>
+  </svg>`;
+}
+
+function drawRadar(){
+  const el=document.getElementById('radar');if(!el)return;
+  const cx=92,cy=92,R=66,n=RADAR_DIMS.length;
+  const ang=i=>(-Math.PI/2)+(i*2*Math.PI/n);
+  const pt=(i,rad)=>[cx+rad*Math.cos(ang(i)),cy+rad*Math.sin(ang(i))];
+  let grid='';
+  for(let ring=1;ring<=5;ring++){
+    const rr=R*ring/5;
+    const pts=RADAR_DIMS.map((_,i)=>pt(i,rr).join(',')).join(' ');
+    grid+=`<polygon points="${pts}" fill="none" stroke="#ddd3bf" stroke-width="1" opacity="${ring===5?0.9:0.5}"/>`;
+  }
+  let spokes='',labels='';
+  RADAR_DIMS.forEach((d,i)=>{
+    const [x,y]=pt(i,R);
+    spokes+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#ddd3bf" stroke-width="1" opacity="0.5"/>`;
+    const [lx,ly]=pt(i,R+13);
+    labels+=`<text x="${lx}" y="${ly}" font-size="9.5" font-weight="600" fill="#46524d" text-anchor="middle" dominant-baseline="middle">${d[1]}</text>`;
+  });
+  const vals=RADAR_DIMS.map((d,i)=>{const v=state.ratings[d[0]]||0;return pt(i,R*v/5);});
+  const hasData=Object.values(state.ratings).some(v=>v>0);
+  const poly=vals.map(p=>p.join(',')).join(' ');
+  el.innerHTML=`<svg width="184" height="200" viewBox="0 0 184 200">
+    <g transform="translate(0,8)">
+    ${grid}${spokes}${labels}
+    ${hasData?`<polygon points="${poly}" fill="rgba(181,133,58,.22)" stroke="#B5853A" stroke-width="2"/>`:''}
+    ${hasData?vals.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#21413A"/>`).join(''):''}
+    </g>
+  </svg>${hasData?'':'<div style="font-size:11px;color:#8a948e;font-style:italic;margin-top:-12px">Rate dimensions in Section 07</div>'}`;
+}
+
+function drawRing(pct){
+  const el=document.getElementById('ring');if(!el)return;
+  const r=24,c=2*Math.PI*r,off=c*(1-pct/100);
+  el.innerHTML=`<svg width="60" height="60" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="${r}" fill="none" stroke="#EDE6D6" stroke-width="7"/>
+    <circle cx="30" cy="30" r="${r}" fill="none" stroke="#B5853A" stroke-width="7" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 30 30)" style="transition:stroke-dashoffset .5s"/>
+    <text x="30" y="34" text-anchor="middle" font-family="Fraunces" font-size="14" font-weight="600" fill="#21413A">${pct}%</text>
+  </svg>`;
+}
+
+/* ============================================================
+   SUMMARY VIEW
+============================================================ */
+function summaryHTML(s){
+  return `<div id="summaryMount"></div>`;
+}
+function refreshSummary(){
+  const mount=document.getElementById('summaryMount');if(!mount)return;
+  const s=state;
+  const list=arr=>arr&&arr.length?arr.map(x=>`<li>${x}</li>`).join(''):'<li style="opacity:.6">Not captured</li>';
+  const topRatings=Object.entries(s.ratings).filter(([,v])=>v>=4).map(([k])=>k);
+  const visTag=s.visibility?` (${s.visibility})`:'';
+  mount.innerHTML=`
+   <div class="summary-grid">
+     <div class="sum-card">
+       <h4>The Leader</h4>
+       <div class="big">${s.profile.name||'Name not captured'}</div>
+       <p>${[s.profile.role,s.profile.org].filter(Boolean).join(' · ')||'Role / org pending'}</p>
+       <p style="margin-top:8px;font-size:12.5px">${[s.profile.industry,s.profile.experience&&s.profile.experience+' exp',s.profile.seniority].filter(Boolean).join(' · ')}</p>
+       ${s.profile.linkedin?`<p style="margin-top:8px"><a href="${esc(s.profile.linkedin)}" target="_blank" style="color:var(--gold-deep);font-weight:600;font-size:12.5px">LinkedIn profile \u2197</a></p>`:'<p style="margin-top:8px;color:var(--rose);font-size:12.5px">\u26A0 LinkedIn missing</p>'}
+     </div>
+     <div class="sum-card">
+       <h4>Motivation</h4>
+       <p style="margin-top:0">${s.whyNow||s.idealOpp||'Drivers pending.'}</p>
+       <ul>${list([...s.goalsRational.slice(0,4)])}</ul>
+       <p style="font-size:12px;margin-top:6px"><b>Emotional:</b> ${s.goalsEmotional.join(', ')||'\u2014'}</p>
+     </div>
+     <div class="sum-card">
+       <h4>Top Strengths</h4>
+       <ul>${list(s.strengthCats.slice(0,5))}</ul>
+     </div>
+     <div class="sum-card">
+       <h4>Main Barriers</h4>
+       <ul>${list(s.weaknessCats.slice(0,5))}</ul>
+     </div>
+     <div class="sum-card">
+       <h4>Leadership Value</h4>
+       <ul>${list(topRatings.length?topRatings.map(r=>r+' \u2014 strong'):['Rate in Section 07'])}</ul>
+     </div>
+     <div class="sum-card">
+       <h4>Network & Opportunities</h4>
+       <p style="margin-top:0">${s.networkNames||s.networkText||'Network not yet captured.'}</p>
+     </div>
+   </div>
+
+   <div class="roadmap">
+     <h4>Personalised Roadmap Preview</h4>
+     ${roadmapStep(1,'Reposition the profile',`Sharpen LinkedIn headline & About around ${s.strengthCats.slice(0,2).join(' + ')||'core strengths'}; package wins as proof of impact.`)}
+     ${roadmapStep(2,'Close the visibility gap',`Current visibility${visTag}. Build a content rhythm on ${s.strengthCats[0]||'core expertise'}; activate thought leadership.`)}
+     ${roadmapStep(3,'Activate the warm network',`${s.networkNames?'Sequence outreach to named contacts.':'Map and sequence warm introductions.'} ${s.mentorWho.length?'Position mentoring offer to '+s.mentorWho.slice(0,2).join(' & ')+'.':''}`)}
+     ${roadmapStep(4,'Open inbound channels',`${/y/i.test(s.podcastOpen||'')?'Launch / host a podcast on '+(s.podcastTopics[0]||'leadership')+'.':'Pursue speaking & podcast guesting for credibility.'}`)}
+     ${roadmapStep(5,'Convert to opportunity',`Target: ${s.readyLookingFor||s.goalsRational.slice(0,2).join(', ')||'defined roles'}. Readiness: ${s.readyStatus||'to assess'}.`)}
+   </div>
+
+   <div class="card">
+     ${textarea('missed','Anything important I may have missed?','Final question to the leader \u2014 capture anything that should be in the plan.')}
+   </div>
+   <div class="flow">
+     <button class="btn" data-nav="back">\u2190 Back</button>
+     <div style="display:flex;gap:10px">
+       <button class="btn" id="dlJson">Export JSON</button>
+       <button class="btn" id="dlCsv">Export CSV</button>
+       <button class="btn gold" id="saveSummary">Save to Google Sheet \u2192</button>
+     </div>
+   </div>`;
+  // rebind the textarea + buttons in summary
+  mount.querySelector('[data-k="missed"]').addEventListener('input',e=>{state.missed=e.target.value;saveDraft();});
+  mount.querySelector('[data-nav="back"]').onclick=()=>goTo(activeIdx-1);
+  mount.querySelector('#saveSummary').onclick=saveToSheet;
+  mount.querySelector('#dlJson').onclick=exportJSON;
+  mount.querySelector('#dlCsv').onclick=exportCSV;
+  updateViz();
+}
+function roadmapStep(n,t,d){return `<div class="step-line"><div class="num2">${n}</div><div><b>${t}</b><span>${d}</span></div></div>`;}
+
+/* ============================================================
+   FLATTEN + SAVE
+============================================================ */
+function flatten(){
+  const s=state;
+  const j=(a)=>Array.isArray(a)?a.join('; '):a;
+  return {
+    Timestamp:new Date().toISOString(),
+    CallDate:document.getElementById('callDate').value||s.meta.callDate,
+    Name:s.profile.name, Role:s.profile.role, Organisation:s.profile.org,
+    Industry:s.profile.industry, Experience:s.profile.experience, Function:s.profile.func,
+    Seniority:s.profile.seniority, LinkedIn:s.profile.linkedin, LinkedInNote:s.profile.linkedinNote,
+    Background:s.profile.background, CareerNarrative:s.bgNotes,
+    StrengthCategories:j(s.strengthCats), Strengths:s.strengthsText, Wins:s.wins,
+    GapCategories:j(s.weaknessCats), Gaps:s.weaknessText,
+    RationalGoals:j(s.goalsRational), EmotionalGoals:j(s.goalsEmotional),
+    Vision:s.goalHorizon, HoursPerWeek:s.hoursWeek, IdealOpportunity:s.idealOpp, WhyNow:s.whyNow,
+    Network:s.networkText, NetworkNames:s.networkNames,
+    Rating_Strategy:s.ratings.Strategy, Rating_Execution:s.ratings.Execution, Rating_People:s.ratings.People,
+    Rating_Crisis:s.ratings.Crisis, Rating_Stakeholder:s.ratings.Stakeholder, Rating_Domain:s.ratings.Domain,
+    LeadershipEvidence:s.leadershipText,
+    PreviousMentoring:s.mentorPrev, MentorAudience:j(s.mentorWho), MentorValue:j(s.mentorValue),
+    Ecosystem:s.ecosystemText, EcosystemConnections:s.ecosystemConn,
+    PodcastDone:s.podcastDone, PodcastOpen:s.podcastOpen, PodcastTopics:j(s.podcastTopics), PodcastContacts:s.podcastContacts,
+    LinkedInActivity:s.brandActive, ContentShared:s.brandContent, Visibility:s.visibility, VisibilityNotes:s.brandNotes,
+    OpenTo:j(s.readyOpenTo), LookingFor:s.readyLookingFor, ReadinessChecklist:j(s.readyChecklist), ReadinessStatus:s.readyStatus,
+    Confidence:s.confidence, Fears:s.fears, SupportNeeded:s.supportNeeded, ComfortSpeaking:s.comfortSpeaking,
+    Missed:s.missed, Completeness:completeness()+'%'
+  };
+}
+
+function saveToSheet(){
+  if(!state.profile.name){toast('Add the leader\u2019s name first',true);goTo(0);return;}
+  const payload=flatten();
+  if(!ENDPOINT){
+    toast('No Sheet connected \u2014 downloading a backup',true);
+    exportJSON();
+    return;
+  }
+  toast('Saving to Google Sheet\u2026');
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+    .then(()=>{toast('Saved to your Google Sheet \u2713');})
+    .catch(()=>{toast('Network issue \u2014 exporting a backup instead',true);exportJSON();});
+}
+
+/* ============================================================
+   EXPORTS
+============================================================ */
+function download(name,content,type){
+  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function exportJSON(){
+  download(`discovery-${(state.profile.name||'leader').replace(/\s+/g,'-').toLowerCase()}.json`,JSON.stringify(flatten(),null,2),'application/json');
+  toast('JSON downloaded \u2713');
+}
+function exportCSV(){
+  const f=flatten();const keys=Object.keys(f);
+  const escc=v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`;
+  const csv=keys.map(escc).join(',')+'\n'+keys.map(k=>escc(f[k])).join(',');
+  download(`discovery-${(state.profile.name||'leader').replace(/\s+/g,'-').toLowerCase()}.csv`,csv,'text/csv');
+  toast('CSV downloaded \u2713');
+}
+
+/* ============================================================
+   DRAFT AUTOSAVE
+============================================================ */
+function saveDraft(){
+  state.meta.callDate=document.getElementById('callDate').value;
+  safeSet(DRAFT_KEY,JSON.stringify(state));
+}
+function loadDraft(){
+  const raw=safeGet(DRAFT_KEY);if(!raw)return;
+  try{const d=JSON.parse(raw);Object.assign(state,d);state.ratings=Object.assign({Strategy:0,Execution:0,People:0,Crisis:0,Stakeholder:0,Domain:0},d.ratings||{});}catch(e){}
+}
+
+/* ============================================================
+   TOAST / TOGGLE
+============================================================ */
+let toastT;
+function toast(msg,err){
+  const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;
+  t.style.background=err?'#A65240':'';t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+document.getElementById('toggleViz').onclick=()=>{
+  VIZ_ON=!VIZ_ON;
+  document.getElementById('shell').classList.toggle('no-visuals',!VIZ_ON);
+  document.getElementById('toggleViz').classList.toggle('primary',VIZ_ON);
+};
+document.getElementById('saveBtn').onclick=saveToSheet;
+document.getElementById('callDate').addEventListener('input',saveDraft);
+
+/* ============================================================
+   INIT
+============================================================ */
+function init(){
+  ENDPOINT=safeGet(STORE_KEY)||DEPLOYED_ENDPOINT||'';
+  loadDraft();
+  document.getElementById('callDate').value=state.meta.callDate||'';
+  document.getElementById('toggleViz').classList.add('primary');
+  buildNav();
+  buildSections();
+  updateViz();
+}
+init();
+</script>
+</body>
+</html>
